@@ -1,0 +1,92 @@
+<Window x:Class="KenForge.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KenForge  •  by Kenzuper" Height="680" Width="600"
+        Background="#0E1117" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+        FontFamily="Segoe UI">
+    <Window.Resources>
+        <Style x:Key="Btn" TargetType="Button">
+            <Setter Property="Foreground" Value="#04110B"/>
+            <Setter Property="Background" Value="#00D084"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="30,13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E6EDF3"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,4"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#E6EDF3"/>
+            <Setter Property="Margin" Value="0,0,14,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ProgressBar">
+            <Setter Property="Height" Value="8"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="Foreground" Value="#00D084"/>
+            <Setter Property="Background" Value="#1B222C"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="24,18,24,18">
+        <TextBlock Text="KENFORGE" FontSize="34" FontWeight="Black" Foreground="#00D084"
+                   HorizontalAlignment="Center"/>
+        <TextBlock Text="Emulator FPS Boost Console  •  by Kenzuper" Foreground="#8B949E"
+                   FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+
+        <Border Background="#161B22" CornerRadius="12" Padding="16">
+            <StackPanel>
+                <TextBlock x:Name="EmuText" Text="Emulator: mencari..." Foreground="#E6EDF3"
+                           FontSize="14" FontWeight="SemiBold"/>
+                <TextBlock x:Name="CpuText" Text="CPU" Foreground="#8B949E" Margin="0,12,0,4"/>
+                <ProgressBar x:Name="CpuBar"/>
+                <TextBlock x:Name="RamText" Text="RAM" Foreground="#8B949E" Margin="0,12,0,4"/>
+                <ProgressBar x:Name="RamBar"/>
+            </StackPanel>
+        </Border>
+
+        <Border Background="#161B22" CornerRadius="12" Padding="16" Margin="0,12,0,0">
+            <StackPanel>
+                <CheckBox x:Name="ChkPower" Content="Power plan High Performance" IsChecked="True"/>
+                <CheckBox x:Name="ChkPrio" Content="Prioritas proses emulator = High" IsChecked="True"/>
+                <CheckBox x:Name="ChkConf" Content="BlueStacks 5: ubah batas FPS (butuh BlueStacks ditutup)" IsChecked="True"/>
+                <StackPanel x:Name="FpsPanel" Orientation="Horizontal" Margin="20,6,0,0">
+                    <RadioButton Content="60" Tag="60" GroupName="fps"/>
+                    <RadioButton Content="90" Tag="90" GroupName="fps"/>
+                    <RadioButton Content="120" Tag="120" GroupName="fps" IsChecked="True"/>
+                    <RadioButton Content="144" Tag="144" GroupName="fps"/>
+                    <RadioButton Content="240" Tag="240" GroupName="fps"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,16,0,14">
+            <Button Content="⚡  BOOST" Style="{StaticResource Btn}" Click="Boost_Click" Margin="0,0,12,0"/>
+            <Button Content="↩  RESTORE" Style="{StaticResource Btn}" Background="#30363D"
+                    Foreground="#E6EDF3" Click="Restore_Click"/>
+        </StackPanel>
+
+        <TextBox x:Name="LogBox" Height="170" IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" Background="#0B0F14" Foreground="#9BE9A8"
+                 BorderThickness="0" FontFamily="Consolas" FontSize="12" Padding="10"/>
+    </StackPanel>
+</Window>
