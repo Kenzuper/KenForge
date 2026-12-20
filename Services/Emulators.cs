@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace KenForge.Services;
@@ -16,6 +18,8 @@ internal static class Emulators
         ["NemuPlayer"] = "MuMu Player",
         ["MSIAppPlayer"] = "MSI App Player",
     };
+
+    public static bool IsEmulator(string processName) => Known.ContainsKey(processName);
 
     public static List<(Process Proc, string Name)> Find()
     {

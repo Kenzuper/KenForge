@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Text.Json;
 
 namespace KenForge.Services;
@@ -8,8 +11,11 @@ internal class AppState
     public List<int> PrioPids { get; set; } = new();
     public string? Conf { get; set; }
     public string? ConfBackup { get; set; }
+    public bool AutoPriority { get; set; }
+    public bool Boosted { get; set; }
+    public Dictionary<string, string> RegBackup { get; set; } = new();
 
-    private static string Dir =>
+    public static string Dir =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "KenForge");
     private static string FilePath => Path.Combine(Dir, "state.json");
 
@@ -21,7 +27,11 @@ internal class AppState
 
     public void Save()
     {
-        Directory.CreateDirectory(Dir);
-        File.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        try
+        {
+            Directory.CreateDirectory(Dir);
+            File.WriteAllText(FilePath, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+        }
+        catch { }
     }
 }
